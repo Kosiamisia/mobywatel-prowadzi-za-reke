@@ -590,6 +590,56 @@ html.hc .bubble{outline:2px solid var(--on-hero)}
 
 .aibadge{display:block;font-size:.72rem;font-weight:700;color:var(--ok);margin-top:1px}
 .aibadge::before{content:'● '}
+
+/* ---------- v6: karuzela, stos kart, kalendarz, przerwij ---------- */
+.dcar{margin:0 -16px}
+.dtrack{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 16px 6px;scrollbar-width:none;scroll-padding:0 16px}
+.dtrack::-webkit-scrollbar{display:none}
+.dcard{flex:0 0 84%;scroll-snap-align:start;border-radius:18px;padding:14px 16px;color:#fff;text-align:left;display:flex;flex-direction:column;justify-content:space-between;aspect-ratio:1.6;position:relative;overflow:hidden;box-shadow:0 6px 16px -8px rgba(20,33,61,.5)}
+.dcard::after{content:'';position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.08)}
+.dcard .dt{font-weight:700;font-size:1rem}
+.dcard .dr{display:flex;gap:12px;align-items:flex-end}
+.dcard .dn{font-weight:700;font-size:1.02rem;line-height:1.2}
+.dcard .ds{font-size:.8rem;opacity:.92;margin-top:2px}
+.avatar{flex:none;width:58px;height:72px;border-radius:9px;background:rgba(255,255,255,.22);display:grid;place-items:end center;overflow:hidden}
+.avatar svg{width:52px;height:52px;color:rgba(255,255,255,.85)}
+.plate{display:inline-flex;align-items:stretch;border-radius:5px;overflow:hidden;background:#fff;color:#111;font-weight:700;font-size:.95rem;border:2px solid #111;line-height:1}
+.plate i{font-style:normal;background:#1A3FB0;color:#fff;font-size:.6rem;padding:4px 3px;display:flex;align-items:flex-end}
+.plate b{padding:4px 7px;letter-spacing:.04em}
+.ddots{display:flex;justify-content:center;gap:4px;margin-top:4px}
+.ddots button{width:28px;height:28px;display:grid;place-items:center}
+.ddots button i{width:8px;height:8px;border-radius:50%;background:var(--hair);transition:width .2s}
+.ddots button[aria-current="true"] i{width:20px;border-radius:4px;background:var(--act)}
+html.calm .dcard,html.hc .dcard{background:var(--hero)!important}
+html.hc .dcard{outline:2px solid var(--ink)}
+/* stos kart w zakładce Dokumenty */
+.wstack{position:relative;padding-bottom:4px}
+.wcard{display:flex;flex-direction:column;justify-content:space-between;width:100%;height:13.5rem;border-radius:18px;padding:14px 16px;color:#fff;text-align:left;position:relative;overflow:hidden;box-shadow:0 -4px 14px -6px rgba(20,33,61,.45)}
+.wcard+.wcard{margin-top:-9.6rem}
+.wcard .wt{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:1rem}
+.wcard .wt small{font-weight:700;font-size:.72rem;background:rgba(255,255,255,.2);border-radius:20px;padding:3px 8px}
+.wcard .wr{display:flex;gap:12px;align-items:flex-end}
+.wcard .wn{font-weight:700;font-size:1.08rem}
+.wcard .wd{font-size:.82rem;opacity:.95;margin-top:3px;line-height:1.35}
+.reveal{display:inline-flex;align-items:center;gap:6px;margin-top:8px;background:rgba(255,255,255,.22);border-radius:20px;padding:5px 11px;font-size:.8rem;font-weight:700;color:#fff;min-height:32px}
+.reveal svg{width:16px;height:16px}
+.wcard.last{height:15rem}
+html.calm .wcard,html.hc .wcard{background:var(--hero)!important}
+html.hc .wcard{outline:2px solid var(--ink)}
+/* kalendarz przy terminie */
+.calmenu{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;padding:10px;background:var(--paper);border-radius:var(--r-s)}
+.calmenu .btn{min-height:calc(var(--tap) - 6px);font-size:.85rem;padding:0 12px;text-decoration:none}
+.calmenu small{flex-basis:100%;font-size:.78rem;color:var(--ink2)}
+/* przerwij */
+.stopb{flex:none;min-height:36px;padding:0 14px;border-radius:18px;background:var(--red-bg);color:var(--red);font-weight:700;font-size:.85rem}
+html.hc .stopb{outline:2px solid var(--red)}
+.stopb[hidden]{display:none}
+.plan .row2{display:grid;grid-template-columns:1fr 2fr;gap:8px;margin-top:14px}
+.plan .row2 .btn{width:100%}
+
+.dcard .dn,.dcard .ds,.wcard .wn,.wcard .wd{display:block}
+.reveal{display:flex;width:fit-content}
+.dcard .dr>span:last-child,.wcard .wr>span:last-child{min-width:0}
 </style>
 </head>
 <body>
@@ -634,7 +684,7 @@ html.hc .bubble{outline:2px solid var(--on-hero)}
   </nav>
 
   <section class="sheet" id="chat" aria-labelledby="chatH">
-   <div class="shead"><button class="icob" data-close aria-label="Zamknij asystenta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button><h2 id="chatH">Mobi, Twój asystent</h2><span class="ghost44"></span></div>
+   <div class="shead"><button class="icob" data-close aria-label="Zamknij asystenta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></button><h2 id="chatH">Mobi, Twój asystent</h2><button class="stopb" id="chatStop" hidden>Przerwij</button><span class="ghost44" id="chatGhost"></span></div>
    <div class="msgs" id="msgs" aria-live="polite"></div>
    <form class="composer" id="composer" autocomplete="off"><input id="prompt" aria-label="Wiadomość do asystenta" placeholder="Napisz wiadomość"><button type="button" class="cmic" id="cMic" aria-label="Powiedz zamiast pisać"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></svg></button><button class="send" aria-label="Wyślij"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 18.5v-13M6.5 11 12 5.5l5.5 5.5"/></svg></button></form>
   </section>
@@ -741,7 +791,7 @@ const fast=()=>SET.motion;
 const sleep=ms=>new Promise(r=>setTimeout(r,fast()?Math.min(ms,120):ms));
 
 const S={tab:'start',
- mv:{addr:null,date:null,who:['Zosia','Kuba','Helena'],tomasz:true,own:null},
+ mv:{addr:null,date:null,who:['Zosia','Kuba','Helena'],tomasz:false,own:null},
  plan:{dr:true,us:true,zus:true,bank:true,poz:true,szk:true},
  sent:false,phase:0,
  tlFilter:'all',remindSet:{},hq:'',hcat:null,extra:[],
@@ -836,7 +886,7 @@ function vStart(){
  <h2 class="sec">Wkrótce <button class="linky" data-tl>Wszystkie terminy</button></h2>
  <div class="list">
   <button class="li" data-tl><span class="d"><b>12</b><small>gru</small></span><span class="x"><b>Przegląd Toyoty</b><small>${T('Co roku. Bez ważnego badania OC może nie pokryć szkody','Co roku. Nie jeździj bez przeglądu')}</small></span>${chev}</button>
-  <button class="li" data-tl><span class="d"><b>20</b><small>sty</small></span><span class="x"><b>Dowód Tomasza traci ważność</b><small>${T('Wniosek złoży w aplikacji, odciski w urzędzie','Tomasz potrzebuje nowego dowodu')}</small></span>${chev}</button>
+  <button class="li" data-tl><span class="d"><b>1</b><small>lut</small></span><span class="x"><b>Wniosek o 800+ na nowy okres</b><small>${T('Złóż do 30 kwietnia, a wypłata w czerwcu przyjdzie bez przerwy','Złóż do końca kwietnia')}</small></span>${chev}</button>
  </div>
  <h2 class="sec">Coś się zmienia w Twoim życiu?</h2>
  <div class="events">
@@ -847,12 +897,7 @@ function vStart(){
   <button class="ev" data-say="Zmarła bliska osoba">${ic('heart')}Odeszła bliska osoba</button>
  </div>
  <h2 class="sec">Dokumenty</h2>
- <div class="docs">
-  <button class="doc dw" data-doc="dw"><b>mDowód</b><small>ważny do 20.05.2031</small></button>
-  <button class="doc au" data-doc="au"><b>Toyota Corolla</b><small>WX 4521K</small></button>
-  <button class="doc pj" data-doc="pj"><b>mPrawo jazdy</b><small>kat. B</small></button>
-  <button class="doc kd" data-doc="kd"><b>Karta Dużej Rodziny</b><small>bezterminowa</small></button>
- </div>`;
+ ${docCarousel()}`;
 }
 function vDocs(){
  const w=S.phase>=1&&S.phase<4;
@@ -869,7 +914,7 @@ function vCases(){
 function vMe(){
  return `<h1 class="ttl">Ja</h1>
  <div class="list"><button class="li" data-settings><span class="x"><b>Ustawienia i dostępność</b><small>Tekst, kontrast, czytanie na głos, prosty język</small></span>${chev}</button>
- <div class="li"><span class="x"><b>Zaufana osoba</b><small>Ania (córka) może przygotować sprawę. Wysyłasz zawsze Ty.</small></span><span class="pill ok"><i></i>Włączone</span></div></div>
+ </div>
  <h2 class="sec">Kto sprawdzał moje dane</h2>
  <div class="list">${S.log.map(l=>`<div class="li"><span class="d"><b>${l.d.getDate()}</b><small>${MON[l.d.getMonth()]}</small></span><span class="x"><b>${l.who}</b><small>${l.what}. Powód: ${l.why}.</small></span></div>`).join('')}</div>`;
 }
@@ -968,9 +1013,9 @@ async function askWho(){
  const row=put('<div class="chips" role="group" aria-label="Domownicy"></div>');
  fam.forEach(([n,d])=>{const b=node(`<button class="chip sel" aria-pressed="true">${n} <small>${d}</small></button>`);b.onclick=()=>{sel.has(n)?sel.delete(n):sel.add(n);b.classList.toggle('sel');b.setAttribute('aria-pressed',sel.has(n))};row.append(b)});
  const go=node('<button class="chip go">Dalej</button>');row.append(go);
- go.onclick=async()=>{row.remove();const kids=['Zosia','Kuba','Helena'].filter(k=>sel.has(k));S.mv.who=kids;S.mv.tomasz=sel.has('Tomasz');
+ go.onclick=async()=>{row.remove();const kids=['Zosia','Kuba','Helena'].filter(k=>sel.has(k));S.mv.who=kids;S.mv.tomasz=false;
   user(sel.size?[...sel].join(', '):'Tylko ja');
-  if(kids.length||S.mv.tomasz)await bot(T(`${kids.length?'Dzieci zamelduję razem z Tobą. ':''}${S.mv.tomasz?'Tomasz jest dorosły, więc dostanie prośbę i potwierdzi sam w swoim telefonie.':''}`,`${kids.length?'Dzieci zamelduję z Tobą. ':''}${S.mv.tomasz?'Tomasz potwierdzi sam u siebie.':''}`));
+  if(kids.length)await bot(T(`${kids.length?'Dzieci zamelduję razem z Tobą. ':''}`,`${kids.length?'Dzieci zamelduję z Tobą. ':''}`));
   askOwn()};
 }
 async function askOwn(){
@@ -1089,7 +1134,6 @@ function tlItems(){
  yearly({id:'prz',cat:'auto',t:'Przegląd techniczny Toyoty',s:T('Stacja kontroli pojazdów. Bez ważnego badania ubezpieczyciel może ograniczyć wypłatę.','Zrób przegląd auta. Bez niego możesz mieć kłopot przy szkodzie.'),cyc:'Co roku'},12,12);
  yearly({id:'oc',cat:'auto',t:'Koniec okresu OC Toyoty (Warta)',s:T('Umowa zwykle odnawia się sama. Chcesz zmienić ubezpieczyciela? Wypowiedz ją przed tym dniem.','Ubezpieczenie auta odnowi się samo. Chcesz inne? Zrezygnuj wcześniej.'),cyc:'Co roku'},10,29);
  add({id:'pkt',cat:'auto',t:'Wygasa 5 punktów karnych',s:T('Po tej dacie masz 0 punktów.','Od tego dnia nie masz punktów karnych.'),cyc:'Jednorazowo',info:true},D(2027,5,12));
- add({id:'dt',cat:'dok',t:'Dowód osobisty Tomasza traci ważność',s:T('Wniosek złoży w aplikacji. Nowy dowód robi się do 30 dni, więc najlepiej złożyć go do 20.12.','Tomasz musi zamówić nowy dowód. Najlepiej do 20.12.'),cyc:'Co 10 lat',act:['Powiadom Tomasza','Przypomnij Tomaszowi o dowodzie']},D(2027,1,20));
  add({id:'pz',cat:'dok',t:'Paszport Zosi traci ważność',s:T('Paszport dziecka do 13 lat jest ważny 5 lat. Do urzędu idziecie razem, wniosek wypełnię wcześniej.','Zosia potrzebuje nowego paszportu. Idziecie razem do urzędu.'),cyc:'Co 5 lat'},D(2027,6,14));
  yearly({id:'800',cat:'rod',t:'Wniosek o 800+ na nowy okres',s:T('Od 1 lutego. Złóż do 30 kwietnia, wtedy czerwcowa wypłata przyjdzie bez przerwy.','Złóż wniosek o 800+ do końca kwietnia. Wtedy pieniądze przyjdą bez przerwy.'),cyc:'Co roku'},2,1);
  add({id:'epit',cat:'pod',t:'Twój e-PIT gotowy do sprawdzenia',s:T('Zeznanie za 2026 r. przygotowane przez skarbówkę. Sprawdzisz je tutaj.','Skarbówka przygotuje Twój PIT. Sprawdzisz go tutaj.'),cyc:'Co roku',info:true},D(2027,2,15));
@@ -1109,8 +1153,8 @@ function drawTimeline(){
  const all=tlItems(),f=S.tlFilter,items=all.filter(x=>f==='all'||x.cat===f);
  const next=all.find(x=>!x.done);
  const counts=Object.fromEntries(Object.keys(CATS).map(k=>[k,all.filter(x=>x.cat===k).length]));
- let html=`<div class="tsum"><b>${all.length} terminów w ciągu roku</b><p>${T('Najbliższy: ','Najpierw: ')}${next.t.toLowerCase()}, ${WD[next.d.getDay()]} ${dmy(next.d)} (${inDays(daysTo(next.d))}). ${SET.remind?'Przypomnę 7 dni i 1 dzień przed każdym.':'Przypomnienia są wyłączone w ustawieniach.'}</p>
-  <div class="row2"><button class="btn sec2" id="icsBtn">${ic('dl')}Dodaj do kalendarza telefonu</button>${SET.tts?`<button class="btn sec2" id="tlSpeak">${ic('spk')}Odsłuchaj</button>`:''}</div></div>
+ let html=`<div class="tsum"><b>${all.length} terminów w ciągu roku</b><p>${T('Najbliższy: ','Najpierw: ')}${next.t.toLowerCase()}, ${WD[next.d.getDay()]} ${dmy(next.d)} (${inDays(daysTo(next.d))}). Dodaj terminy do swojego kalendarza, a telefon przypomni o nich wcześniej.</p>
+  <div class="row2"><button class="btn sec2" id="icsBtn">${ic('dl')}Dodaj wszystkie do kalendarza</button>${SET.tts?`<button class="btn sec2" id="tlSpeak">${ic('spk')}Odsłuchaj</button>`:''}</div></div>
  <div class="filters" role="group" aria-label="Pokaż terminy">
   <button class="fchip" data-f="all" aria-pressed="${f==='all'}">Wszystko <small>${all.length}</small></button>
   ${Object.entries(CATS).map(([k,[n,i]])=>`<button class="fchip" data-f="${k}" aria-pressed="${f===k}">${ic(i)}${n} <small>${counts[k]}</small></button>`).join('')}
@@ -1123,13 +1167,20 @@ function drawTimeline(){
  groups.forEach(g=>{html+=`<h3 class="month">${MONF[g.d.getMonth()]} ${g.d.getFullYear()}</h3><ol class="tlist">`+g.list.map(x=>{const n=daysTo(x.d),rk=x.id+dm(x.d),rs=S.remindSet[rk];
   return `<li class="tli${x.urg?' urg':''}${x.done?' done':''}"><span class="d"><b>${x.d.getDate()}</b><small>${WD[x.d.getDay()]}</small></span><span class="x"><b>${x.t}</b><small>${x.s}</small>
   <span class="meta"><span class="pill mute">${ic(CATS[x.cat][1])}${CATS[x.cat][0]}</span><span class="pill ${x.cyc==='Jednorazowo'?'mute':'me'}">${x.cyc==='Jednorazowo'?'':ic('cyc',2.2)}${x.cyc}</span>${x.done?`<span class="pill ok">${ic('check',2.6)}Załatwione</span>`:x.urg?`<span class="pill red">${ic('clock',2.4)}Pilne, ${inDays(n)}</span>`:n<=45?`<span class="pill wait">${ic('clock',2.4)}${inDays(n)}</span>`:''}</span>
-  ${x.done||x.info?'':`<span class="acts">${x.act?`<button class="btn pri" data-say="${x.act[1]}">${x.act[0]}</button>`:''}<button class="btn sec2" data-rem="${rk}" aria-pressed="${!!rs}">${rs?ic('check',2.4)+'Przypomnę 3 dni wcześniej':'Przypomnij wcześniej'}</button></span>`}</span></li>`}).join('')+'</ol>'});
+  ${x.done||x.info?'':`<span class="acts">${x.act?`<button class="btn pri" data-say="${x.act[1]}">${x.act[0]}</button>`:''}<button class="btn sec2" data-cal="${x.id}|${dm(x.d)}" aria-expanded="false">${ic('cal')}Dodaj do kalendarza</button></span>`}</span></li>`}).join('')+'</ol>'});
  html+=`<p class="std">Terminy z rejestrów: CEPiK, UFG, Krajowa Administracja Skarbowa, ZUS, gmina, Rejestr Dowodów Osobistych i Paszportowych. Dane w pokazie są fikcyjne.</p>`;
  const b=$('#tlBody');b.innerHTML=html;
  b.querySelectorAll('[data-f]').forEach(x=>x.onclick=()=>{S.tlFilter=x.dataset.f;drawTimeline();const n=b.querySelector(`[data-f="${S.tlFilter}"]`);n&&n.focus()});
  b.querySelectorAll('[data-say]').forEach(x=>x.onclick=()=>{close('#timeline');openChat(x.dataset.say)});
- b.querySelectorAll('[data-rem]').forEach(x=>x.onclick=()=>{const k=x.dataset.rem;S.remindSet[k]=!S.remindSet[k];drawTimeline();const n=b.querySelector(`[data-rem="${k}"]`);n&&n.focus()});
- $('#icsBtn').onclick=()=>{const blob=new Blob([ics(all.filter(x=>!x.done))],{type:'text/calendar'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='terminy-mobywatel.ics';document.body.append(a);a.click();a.remove();toast('Plik kalendarza pobrany','Otwórz go, a terminy z przypomnieniem 7 dni wcześniej trafią do kalendarza telefonu.',true)};
+ b.querySelectorAll('[data-cal]').forEach(x=>x.onclick=()=>{const [id,d]=x.dataset.cal.split('|');const it=items.find(i=>i.id===id&&dm(i.d)===d);if(!it)return;
+  const host=x.closest('.acts');const old=host.nextElementSibling;if(old&&old.classList.contains('calmenu')){old.remove();x.setAttribute('aria-expanded','false');return}
+  const m=document.createElement('span');m.className='calmenu';
+  m.innerHTML=`<a class="btn sec2" href="${gcalUrl(it)}" target="_blank" rel="noopener">${ic('cal')}Kalendarz Google</a><button class="btn sec2" data-ics>${ic('dl')}Kalendarz w telefonie</button><small>Kalendarz w telefonie: plik otworzysz w Apple, Outlook albo Google. Przypomni 7 dni wcześniej.</small>`;
+  host.after(m);x.setAttribute('aria-expanded','true');
+  m.querySelector('[data-ics]').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ics([it])],{type:'text/calendar'}));a.download='termin-'+it.id+'.ics';document.body.append(a);a.click();a.remove();toast('Plik kalendarza pobrany','Otwórz go, a termin „'+it.t+'” trafi do kalendarza z przypomnieniem 7 dni wcześniej.',true)};
+  m.querySelector('a').addEventListener('click',()=>toast('Otwieram Kalendarz Google','Sprawdź dane terminu i kliknij „Zapisz”.',true));
+ });
+ $('#icsBtn').onclick=()=>{const blob=new Blob([ics(all.filter(x=>!x.done))],{type:'text/calendar'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='terminy-mobywatel.ics';document.body.append(a);a.click();a.remove();toast('Plik kalendarza pobrany','Otwórz go w telefonie albo zaimportuj w Kalendarzu Google (Ustawienia, Importuj). Każdy termin ma przypomnienie 7 dni wcześniej.',true)};
  const sp=$('#tlSpeak');if(sp)sp.onclick=()=>speak(items.filter(x=>!x.done).slice(0,5).map(x=>x.d.getDate()+' '+MONF[x.d.getMonth()].toLowerCase()+': '+x.t).join('. '));
 }
 
@@ -1187,7 +1238,7 @@ function setSections(){return [
   INFO('Pion i poziom','Aplikacja działa w obu ustawieniach telefonu.')]],
  ['Rozumienie i pamięć',[
   SW('simple','Prostszy język','Krótsze zdania, bez urzędowych nazw'),
-  SW('remind','Przypomnienia o terminach','7 dni i 1 dzień przed każdym terminem'),
+  SW('remind','Powiadomienia o terminach','W pełnej wersji aplikacja sama przypomni 7 dni i 1 dzień przed terminem. W pokazie dodaj terminy do kalendarza na osi czasu.'),
   ACT('Słownik urzędowych słów','Co znaczy ZAP-3, księga wieczysta, e-Doręczenia','Otwórz',openGloss),
   ACT('Samouczek','Krótko pokażę, gdzie co jest','Pokaż',startTour),
   INFO('Krok po kroku','Każda sprawa pokazuje, który to krok i ile zostało.'),
@@ -1198,7 +1249,7 @@ function setSections(){return [
   SW('calm','Spokojny wygląd','Bez gradientów i cieni, mniej bodźców'),
   INFO('Bez migających treści','Nic nie miga i nic nie zmienia się samo, kiedy piszesz.')]],
  ['Pomoc bliskiej osoby',[
-  INFO('Zaufana osoba','Ania (córka) może przygotować sprawę. Wysyłasz i potwierdzasz zawsze Ty.','Włączone'),
+  INFO('Pomagasz mamie','Przygotowujesz sprawy za mamę, a ona je potwierdza u siebie. Szczegóły w zakładce Ja.','Włączone'),
   ACT('Dodaj zaufaną osobę lub pełnomocnika','Wybierzesz, w jakich sprawach może pomagać i do kiedy','Dodaj',()=>toast('Zaufana osoba','W pokazie niedostępne. Zaproszenie trafiłoby do jej mObywatela.',true))]]
 ]}
 function openSettings(){drawSettings();open('#settings')}
@@ -1356,7 +1407,7 @@ const G=[
   need:['Zdjęcie 35×45 mm z ostatnich 6 miesięcy','Dotychczasowy dowód (do wglądu)'],
   steps:[['Wyślij wniosek','Dane są już wpisane.'],['Odciski palców','W urzędzie, od 12. roku życia.'],['Odbierz dowód','W tym samym urzędzie, dostaniesz powiadomienie.']],
   fill:[['Zdjęcie','Jasne tło, twarz na wprost, bez nakrycia głowy.','Zdjęcie starsze niż 6 miesięcy albo w okularach przeciwsłonecznych urząd odrzuci.'],['Powód wydania','Upływ ważności, utrata, zmiana danych.','Przy utracie najpierw zgłoś utratę, inaczej wniosek będzie wstrzymany.']],
-  doc:'dowod',dl:'Dowód Tomasza: złóż wniosek',dlD:()=>D(2026,12,20)},
+  doc:'dowod'},
  {id:'pasz',cat:'dok',t:'Paszport',q:'paszport wyjazd dziecko biuro paszportowe',sum:'Wniosek składasz osobiście w biurze paszportowym. Za dziecko potrzebna jest zgoda obojga rodziców.',how:'urz',where:'Dowolny punkt paszportowy (urząd wojewódzki)',when:'Najlepiej 2 miesiące przed wyjazdem',cost:'140 zł (z KDR 70 zł), dziecko 30 zł (z KDR 15 zł)',time:'ok. 30 dni',
   need:['Zdjęcie 35×45 mm','Dotychczasowy paszport','Za dziecko: obecność dziecka i zgoda drugiego rodzica'],
   steps:[['Umów wizytę','W wybranym punkcie paszportowym.'],['Złóż wniosek osobiście','Z dzieckiem, jeśli paszport jest dla niego.'],['Odbierz paszport','Dostaniesz powiadomienie.']],
@@ -1391,7 +1442,7 @@ const SIT={
  urodz:()=>`Twoje dane, dane Tomasza i adres zameldowania wpiszemy sami.`,
  '800':()=>`W rejestrze widzę troje dzieci: Zosię, Kubę i Helenę. Wszystkie wpiszemy do wniosku.`,
  kdr:()=>`Masz już Kartę Dużej Rodziny (KDR 2024/118 554). Karta Heleny pojawi się po decyzji gminy.`,
- dowod:()=>`Twój dowód jest ważny do 20.05.2031. Dowód Tomasza traci ważność <b>20.01.2027</b>, więc wniosek najlepiej złożyć do 20.12.2026.`,
+ dowod:()=>`Twój dowód jest ważny do <b>20.05.2031</b>. Przypomnę Ci o wniosku na 30 dni przed końcem ważności.`,
  pasz:()=>`Paszport Zosi traci ważność 14.06.2027. Z Kartą Dużej Rodziny zapłacisz za niego 15 zł.`,
  utr:()=>`Twój dowód ABC 123456 jest ważny i nie jest zastrzeżony.`,
  pit:()=>`Za 2025 r. masz ulgę termomodernizacyjną w trakcie wyjaśnień. W PIT za 2026 r. pamiętaj o uldze na troje dzieci.`,
@@ -1439,7 +1490,7 @@ function formData(id){
  urodz:{t:'Zgłoszenie urodzenia dziecka',org:'Kierownik urzędu stanu cywilnego',secs:[
   ['Dziecko',[F('Imię (najwyżej dwa)','','u','Pełna forma imienia. Zdrobnienia USC nie przyjmie.'),F('Nazwisko','Kowalska / Kowalski','m','Jak u Waszego pierwszego wspólnego dziecka.'),F('Data, godzina i miejsce urodzenia','Z karty urodzenia, którą szpital przekazał do USC','x')]],
   ['Matka',[...me,F('Nazwisko rodowe',ME.rod),F('Data i miejsce urodzenia',ME.ur)]],
-  ['Ojciec',[F('Imię, nazwisko, PESEL',ME.maz),F('Stan cywilny rodziców','Małżeństwo, akt w USC Warszawa')]],
+  ['Drugi rodzic',[F('Imię, nazwisko, PESEL','Z rejestru PESEL, na podstawie aktu małżeństwa'),F('Stan cywilny rodziców','Małżeństwo, akt w USC Warszawa')]],
   ['Po zgłoszeniu',[F('Zameldowanie dziecka',na||ME.adr),F('Odpis skrócony aktu','Elektronicznie, do skrzynki e-Doręczeń'),F('Podpis','Podpis zaufany','u')]]]},
  dowod:{t:'Wniosek o wydanie dowodu osobistego',org:'Dowolny urząd gminy (wybierzesz przy wysyłce)',secs:[
   ['Wnioskodawczyni',[...me,F('Nazwisko rodowe',ME.rod),F('Data i miejsce urodzenia',ME.ur),F('Imiona rodziców',ME.rodzice),F('Obywatelstwo','polskie')]],
@@ -1615,7 +1666,7 @@ function vStart(){
   <span class="when">${ic('clock',2.2)}Za 13 dni, sobota 12.12</span>
   <h3>Przegląd techniczny Toyoty</h3>
   <p>${T('Bez ważnego badania ubezpieczyciel może ograniczyć wypłatę po szkodzie. Najbliższe stacje kontroli pojazdów pokażę na mapie.','Zrób przegląd auta przed 12.12.')}</p>
-  <div class="row2"><button class="btn lt" data-say="Kiedy mam przegląd Toyoty?">Przypomnij<br>5.12</button><button class="btn gh" data-tl>Zobacz<br>szczegóły</button></div>
+  <div class="row2"><button class="btn lt" data-tl>Dodaj do<br>kalendarza</button><button class="btn gh" data-tl>Zobacz<br>szczegóły</button></div>
   <button class="all" data-tl>${ic('cal')}<span><span class="t">${L('Wszystkie terminy na rok')}</span><small>${cnt} spraw: auto, dom, podatki, rodzina, dokumenty</small></span>${ic('chev')}</button></div>`;
  return `<h1 class="ttl">${L('Dobry wieczór, Marto')}</h1>
  ${S.usDone?`<div class="ok-card" style="margin-bottom:4px">${ic('check',2.4)}<span>Odpowiedź do urzędu skarbowego wysłana. Urzędowe poświadczenie odbioru jest w skrzynce.</span></div>`:''}
@@ -1624,7 +1675,7 @@ function vStart(){
  <h2 class="sec">${L('Wkrótce')} <button class="linky" data-tl>${L('Wszystkie terminy')}</button></h2>
  <div class="list">
   <button class="li" data-tl><span class="d"><b>12</b><small>gru</small></span><span class="x"><b>Przegląd Toyoty</b><small>${T('Co roku. Bez ważnego badania OC może nie pokryć szkody','Co roku. Nie jeździj bez przeglądu')}</small></span>${chev}</button>
-  <button class="li" data-tl><span class="d"><b>20</b><small>sty</small></span><span class="x"><b>Dowód Tomasza traci ważność</b><small>${T('Wniosek złoży w aplikacji, odciski w urzędzie','Tomasz potrzebuje nowego dowodu')}</small></span>${chev}</button>
+  <button class="li" data-tl><span class="d"><b>1</b><small>lut</small></span><span class="x"><b>Wniosek o 800+ na nowy okres</b><small>${T('Złóż do 30 kwietnia, a wypłata w czerwcu przyjdzie bez przerwy','Złóż do końca kwietnia')}</small></span>${chev}</button>
  </div>
  <h2 class="sec">${L('Coś się zmienia w Twoim życiu?')}</h2>
  <div class="events">
@@ -1635,12 +1686,7 @@ function vStart(){
   <button class="ev" data-say="Zmarła bliska osoba">${ic('heart')}${L('Odeszła bliska osoba')}</button>
  </div>
  <h2 class="sec">${L('Dokumenty')}</h2>
- <div class="docs">
-  <button class="doc dw" data-doc="dw"><b>mDowód</b><small>ważny do 20.05.2031</small></button>
-  <button class="doc au" data-doc="au"><b>Toyota Corolla</b><small>WX 4521K</small></button>
-  <button class="doc pj" data-doc="pj"><b>mPrawo jazdy</b><small>kat. B</small></button>
-  <button class="doc kd" data-doc="kd"><b>Karta Dużej Rodziny</b><small>bezterminowa</small></button>
- </div>`;
+ ${docCarousel()}`;
 }
 function vDocs(){
  const w=S.phase>=1&&S.phase<4&&!S.withdrawn;
@@ -1662,8 +1708,7 @@ function vMe(){
  return `<h1 class="ttl">${L('Ja')}</h1>
  <div class="list"><button class="li" data-settings><span class="x"><b>${L('Ustawienia i dostępność')}</b><small>Język, tekst, kontrast, czytanie na głos, zgody na dane</small></span>${chev}</button></div>
  <h2 class="sec">${L('Pomoc bliskiej osoby')}</h2>
- <div class="list"><button class="li" data-mama><span class="x"><b>Pomagasz mamie, Annie Zielińskiej</b><small>Przygotowujesz sprawy, mama je potwierdza. Upoważnienie do 31.12.2027.</small></span>${chev}</button>
- <div class="li"><span class="x"><b>Pomaga Ci Tomasz</b><small>Może przygotować sprawę, wysyłasz zawsze Ty.</small></span><span class="pill ok"><i></i>Włączone</span></div></div>
+ <div class="list"><button class="li" data-mama><span class="x"><b>Pomagasz mamie, Annie Zielińskiej</b><small>Przygotowujesz sprawy, mama je potwierdza. Upoważnienie do 31.12.2027.</small></span>${chev}</button></div>
  <h2 class="sec">Kto sprawdzał moje dane</h2>
  <div class="list">${S.log.map(l=>`<div class="li"><span class="d"><b>${l.d.getDate()}</b><small>${MON[l.d.getMonth()]}</small></span><span class="x"><b>${l.who}</b><small>${l.what}. Powód: ${l.why}.</small></span></div>`).join('')}</div>`;
 }
@@ -1688,7 +1733,7 @@ $('#cMic').onclick=()=>listen($('#cMic'),t=>{user(t);if(pending){const p=pending
 function confirmIn({title,rows,note,label}){return new Promise(res=>{
  const c=put(`<div class="ucard"><h4>${title}</h4><div class="rows2">${rows.map(r=>`<div class="kv"><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}</div>${note?`<p style="margin-top:8px">${note}</p>`:''}<div class="cbtns"><button class="btn sec2">Anuluj</button><button class="btn pri">${label}</button></div></div>`);
  const [no,ok]=c.querySelectorAll('.cbtns .btn');
- no.onclick=()=>{c.querySelector('.cbtns').remove();bot('Anulowałem. Nic nie zostało wysłane.');res(false)};
+ no.onclick=()=>{c.querySelector('.cbtns').remove();res(false);afterCancel('Anulowałem. Nic nie zostało wysłane.')};
  ok.onclick=async()=>{c.querySelector('.cbtns').remove();await auth();if(S.offline){put(`<div class="alertbox">${ic('alert',2)}<span><b>Brak internetu</b>Zapisałem to w kolejce. Wyślę automatycznie, gdy wróci połączenie.</span></div>`);S.queuedFns=(S.queuedFns||[]).concat(()=>res(true));return}res(true)};
 })}
 const okc=t=>put(`<div class="ok-card">${ic('check',2.4)}<span>${t}</span></div>`);
@@ -1705,7 +1750,6 @@ function route(t){
  if(/odpowiedz na pismo|przygotuj odpowiedz|wezwanie/.test(n))return flowUS();
  if(/zaplac|podatek od nieruch/.test(n))return flowPay();
  if(/przeglad/.test(n))return bot('Przegląd Toyoty jest ważny do <b>12.12.2026</b>. Przypomnę Ci 5.12 i dzień wcześniej.').then(()=>okc('Przypomnienie ustawione: 5.12 i 11.12, godz. 9:00'));
- if(/tomasz/.test(n))return bot('Wyślę Tomaszowi przypomnienie z gotowym wnioskiem o dowód. Złoży go sam w swoim mObywatelu.').then(()=>okc('Tomasz dostał powiadomienie'));
  if(/stluczk|kolizj/.test(n))return bot('Nikt nie jest ranny? Jeśli ktoś jest ranny, dzwoń pod <b>112</b>. Jeśli nie, otworzę poradnik i wzór oświadczenia z Twoimi danymi.').then(()=>chips([{l:'Otwórz poradnik',go:()=>{close('#chat');openGuide('stl')}}]));
  if(/sms|phishing|oszust|dziwn/.test(n))return bot('Wklej treść wiadomości. Nie otwieraj linku.').then(()=>chips([{l:'Wklej przykładowy SMS',say:'„Poczta: dopłata 1,20 zł. Opłać: poczta-dostawa24.top”',go:async()=>{put(`<div class="alertbox">${ic('alert',2)}<span><b>To oszustwo</b>Domena poczta-dostawa24.top jest na Liście Ostrzeżeń CERT Polska od wczoraj.</span></div>`);await bot('Prześlij tego SMS-a na bezpłatny numer <b>8080</b>. Jeśli podałaś dane karty, zadzwoń do banku.')}}]));
  if(/jak wypelnic|poradnik|wzor|formularz|druk|jak zalatwic/.test(n))return bot('Poradniki i wzory wypełnione Twoimi danymi są w zakładce Pomoc.').then(()=>chips([{l:'Otwórz Pomoc',go:()=>{close('#chat');S.tab='help';render()}}]));
@@ -1741,7 +1785,7 @@ async function flowBaby(){
  await bot(T('Gratulacje! Na zgłoszenie urodzenia masz 21 dni od wystawienia karty urodzenia. Szpital sam przekazał ją do USC. Jak dziecko będzie miało na imię?','Gratulacje! Masz 21 dni na zgłoszenie. Jakie imię?'));
  const go=async name=>{const nm=name.trim().replace(/^./,c=>c.toUpperCase());if(/^(kuba|zosia|ola|kasia|basia|tomek)$/i.test(nm)){await bot(`„${nm}” to zdrobnienie, a USC przyjmie tylko pełną formę imienia, np. „${{kuba:'Jakub',zosia:'Zofia',ola:'Aleksandra',kasia:'Katarzyna',basia:'Barbara',tomek:'Tomasz'}[nm.toLowerCase()]}”. Wpisz pełne imię.`);pending=go;return}
   const fem=/a$/i.test(nm);
-  const ok=await confirmIn({title:'Zgłoszenie urodzenia dziecka',rows:[['Dziecko',nm+' '+(fem?'Kowalska':'Kowalski')],['Matka','Marta Kowalska'],['Ojciec','Tomasz Kowalski'],['Zameldowanie',newAdr()||ME.adr],['Odpis aktu','do skrzynki, bezpłatnie']],label:'Podpisz i wyślij'});
+  const ok=await confirmIn({title:'Zgłoszenie urodzenia dziecka',rows:[['Dziecko',nm+' '+(fem?'Kowalska':'Kowalski')],['Matka','Marta Kowalska'],['Drugi rodzic','z rejestru PESEL'],['Zameldowanie',newAdr()||ME.adr],['Odpis aktu','do skrzynki, bezpłatnie']],label:'Podpisz i wyślij'});
   if(!ok)return;okc('Zgłoszenie wysłane do USC. PESEL i akt zwykle następnego dnia roboczego.');
   S.mini.push({t:'Zgłoszenie urodzenia: '+nm,s:'Wysłane '+dmy(TODAY)+'. PESEL zwykle następnego dnia roboczego.'});render();
   await bot('Od razu złożyć wniosek o 800+? Wypłata będzie od dnia urodzenia, jeśli wyślesz go w ciągu 3 miesięcy.');
@@ -2153,24 +2197,24 @@ async function askDate(){
 }
 async function askWho(){
  await bot('<b>Pytanie 3 z 4.</b> '+T('Kto przeprowadza się z Tobą? Rodzinę widzę w rejestrze PESEL.','Kto jeszcze się przeprowadza?'));
- const fam=[['Tomasz','mąż'],['Zosia','9 lat'],['Kuba','6 lat'],['Helena','1 mies.']];
- const sel=new Set(['Tomasz',...S.mv.who]);
+ const fam=[['Zosia','9 lat'],['Kuba','6 lat'],['Helena','1 mies.']];
+ const sel=new Set([...S.mv.who]);
  const row=put('<div class="chips" role="group" aria-label="Domownicy"></div>');
  const btns={};
  fam.forEach(([n,d])=>{const b=node(`<button class="chip sel" aria-pressed="true">${n} <small>${d}</small></button>`);btns[n]=b;b.onclick=()=>{sel.has(n)?sel.delete(n):sel.add(n);b.classList.toggle('sel');b.setAttribute('aria-pressed',sel.has(n))};row.append(b)});
  const go=node('<button class="chip go">Dalej</button>');row.append(go);
- const finish=async()=>{pending=null;row.remove();const kids=['Zosia','Kuba','Helena'].filter(k=>sel.has(k));S.mv.who=kids;S.mv.tomasz=sel.has('Tomasz');
+ const finish=async()=>{pending=null;row.remove();const kids=['Zosia','Kuba','Helena'].filter(k=>sel.has(k));S.mv.who=kids;S.mv.tomasz=false;
   user(sel.size?[...sel].join(', '):'Tylko ja');
-  if(kids.length||S.mv.tomasz)await bot(T(`${kids.length?'Dzieci zamelduję razem z Tobą. ':''}${S.mv.tomasz?'Tomasz jest dorosły, więc dostanie prośbę i potwierdzi sam w swoim telefonie.':''}`,`${kids.length?'Dzieci zamelduję z Tobą. ':''}${S.mv.tomasz?'Tomasz potwierdzi sam u siebie.':''}`));
+  if(kids.length)await bot(T(`${kids.length?'Dzieci zamelduję razem z Tobą. ':''}`,`${kids.length?'Dzieci zamelduję z Tobą. ':''}`));
   askOwn()};
  go.onclick=finish;
  guard(async t=>{const n=norm(t);
   if(/tylko ja|sama|sam\b|nikt/.test(n)){sel.clear()}
   else if(/wszyscy|cala rodzina|razem/.test(n)){fam.forEach(([x])=>sel.add(x))}
-  else{const kidsAll=/dzieci|dziecm|dzieciak|z dziecmi/.test(n);const found=fam.filter(([x])=>n.includes(norm(x).slice(0,4))||(x==='Kuba'&&/jakub/.test(n))||(x==='Zosia'&&/zofi/.test(n))||(x==='Tomasz'&&/m[ae]z|tomek|tomasz/.test(n))||(kidsAll&&x!=='Tomasz'));if(!found.length)return false;sel.clear();found.forEach(([x])=>sel.add(x))}
+  else{const kidsAll=/dzieci|dziecm|dzieciak|z dziecmi/.test(n);const found=fam.filter(([x])=>n.includes(norm(x).slice(0,4))||(x==='Kuba'&&/jakub/.test(n))||(x==='Zosia'&&/zofi/.test(n))||kidsAll);if(!found.length)return false;sel.clear();found.forEach(([x])=>sel.add(x))}
   fam.forEach(([x])=>{btns[x].classList.toggle('sel',sel.has(x));btns[x].setAttribute('aria-pressed',sel.has(x))});
   M.lastChild&&M.lastChild.classList&&M.lastChild.classList.contains('m')&&M.lastChild.classList.contains('u')&&M.lastChild.remove();
-  finish();return true},'Zaznacz osoby na przyciskach i kliknij <b>Dalej</b>, albo napisz np. <b>z mężem i dziećmi</b> albo <b>tylko ja</b>.');
+  finish();return true},'Zaznacz osoby na przyciskach i kliknij <b>Dalej</b>, albo napisz np. <b>z dziećmi</b> albo <b>tylko ja</b>.');
 }
 async function askOwn(){
  await bot('<b>Pytanie 4 z 4.</b> '+T('Czyje jest to mieszkanie?','Czyje to mieszkanie?'));
@@ -2188,7 +2232,7 @@ async function flowBaby(){
  await bot(T('Gratulacje! Na zgłoszenie urodzenia masz 21 dni od wystawienia karty urodzenia. Szpital sam przekazał ją do USC. Jak dziecko będzie miało na imię?','Gratulacje! Masz 21 dni na zgłoszenie. Jakie imię?'));
  const DIM={kuba:'Jakub',zosia:'Zofia',ola:'Aleksandra',kasia:'Katarzyna',basia:'Barbara',tomek:'Tomasz',ania:'Anna',franek:'Franciszek',staś:'Stanisław',stas:'Stanisław',gosia:'Małgorzata',wojtek:'Wojciech',jas:'Jan',jasiu:'Jan'};
  const accept=async nm=>{M.querySelectorAll('.chips').forEach(c=>c.remove());pending=null;FLOW='';const fem=/a$/i.test(nm.split(' ')[0]);
-  const ok=await confirmIn({title:'Zgłoszenie urodzenia dziecka',rows:[['Dziecko',nm+' '+(fem?'Kowalska':'Kowalski')],['Matka','Marta Kowalska'],['Ojciec','Tomasz Kowalski'],['Zameldowanie',newAdr()||ME.adr],['Odpis aktu','do skrzynki, bezpłatnie']],label:'Podpisz i wyślij'});
+  const ok=await confirmIn({title:'Zgłoszenie urodzenia dziecka',rows:[['Dziecko',nm+' '+(fem?'Kowalska':'Kowalski')],['Matka','Marta Kowalska'],['Drugi rodzic','z rejestru PESEL'],['Zameldowanie',newAdr()||ME.adr],['Odpis aktu','do skrzynki, bezpłatnie']],label:'Podpisz i wyślij'});
   if(!ok)return;okc('Zgłoszenie wysłane do USC. PESEL i akt zwykle następnego dnia roboczego.');
   S.mini.push({t:'Zgłoszenie urodzenia: '+nm,s:'Wysłane '+dmy(TODAY)+'. PESEL zwykle następnego dnia roboczego.'});render();
   await bot('Od razu złożyć wniosek o 800+? Wypłata będzie od dnia urodzenia, jeśli wyślesz go w ciągu 3 miesięcy.');
@@ -2233,6 +2277,65 @@ async function flowPhone(){
 }
 const openChatV5=openChat;openChat=function(first){if(first&&(busy||pending)){busy=false;pending=null;FLOW=''}return openChatV5(first)};
 const routeV5=route;route=function(t){const n=norm(t);if(CANCEL.test(n.trim())){const c=[...M.querySelectorAll('.cbtns .btn.sec2')].pop();if(c){c.click();return}return bot('Nie mam teraz nic w toku do przerwania. W czym mogę pomóc?')}if(!AI.on&&/(zmien|nowy|zaktualizuj).*(numer|telefon)|numer telefonu/.test(n))return flowPhone();return routeV5(t)};
+
+/* ===================== v6 ===================== */
+/* ---------- kalendarz Google ---------- */
+function gcalUrl(x){const p=n=>String(n).padStart(2,'0'),f=d=>d.getFullYear()+p(d.getMonth()+1)+p(d.getDate());
+ return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(x.t)+'&dates='+f(x.d)+'/'+f(addD(x.d,1))+'&details='+encodeURIComponent(x.s+' (termin z mObywatela)')}
+
+/* ---------- karuzela dokumentów na starcie ---------- */
+const SIL='<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><circle cx="24" cy="18" r="9"/><path d="M6 48c1.5-10 8.7-16 18-16s16.5 6 18 16z"/></svg>';
+const DCARDS=[
+ {k:'dw',t:'mDowód',bg:'linear-gradient(150deg,#2B4FB8,#1A2F78)',face:()=>`<span class="avatar">${SIL}</span><span><span class="dn">MARTA KOWALSKA</span><span class="ds">Ważny do 20.05.2031</span></span>`},
+ {k:'au',t:'Moje pojazdy',bg:'linear-gradient(150deg,#D0662A,#8A3510)',face:()=>`<span><span class="plate"><i>PL</i><b>WX 4521K</b></span><span class="dn" style="display:block;margin-top:8px">Toyota Corolla</span><span class="ds">Przegląd do 12.12.2026</span></span>`},
+ {k:'pj',t:'mPrawo jazdy',bg:'linear-gradient(150deg,#7B3FA8,#4A2470)',face:()=>`<span class="avatar">${SIL}</span><span><span class="dn">MARTA KOWALSKA</span><span class="ds">Kat. B, ważne do 30.06.2035</span></span>`},
+ {k:'kd',t:'Karta Dużej Rodziny',bg:'linear-gradient(150deg,#1F8A6B,#11573F)',face:()=>`<span class="avatar">${SIL}</span><span><span class="dn">MARTA KOWALSKA</span><span class="ds">Ważna bezterminowo</span></span>`}];
+function docCarousel(){
+ return `<div class="dcar" role="region" aria-roledescription="karuzela" aria-label="Dokumenty"><div class="dtrack" id="dtrack">${DCARDS.map((d,i)=>`<button class="dcard" style="background:${d.bg}" data-doc="${d.k}" aria-label="${d.t}, dokument ${i+1} z ${DCARDS.length}"><span class="dt">${d.t}</span><span class="dr">${d.face()}</span></button>`).join('')}</div>
+ <div class="ddots" role="group" aria-label="Wybierz dokument">${DCARDS.map((d,i)=>`<button data-dot="${i}" aria-label="Pokaż: ${d.t}" aria-current="${i===0}"><i></i></button>`).join('')}</div></div>`}
+function bindCarousel(){const tr=$('#dtrack');if(!tr)return;const cards=[...tr.children],dots=[...document.querySelectorAll('[data-dot]')];
+ const set=i=>dots.forEach((d,j)=>d.setAttribute('aria-current',j===i));
+ tr.addEventListener('scroll',()=>{const i=Math.round(tr.scrollLeft/(cards[0].offsetWidth+12));set(Math.max(0,Math.min(cards.length-1,i)))},{passive:true});
+ dots.forEach((d,i)=>d.onclick=()=>{tr.scrollTo({left:cards[i].offsetLeft-16,behavior:fast()?'auto':'smooth'});set(i)})}
+
+/* ---------- zakładka Dokumenty: stos kart ---------- */
+let REVEAL=false;
+function vDocs(){
+ const w=S.phase>=1&&S.phase<4&&!S.withdrawn;
+ const order=['au','pj','kd','dw'];
+ const info={au:w?'Nowy dowód rejestracyjny w przygotowaniu':'Przegląd do 12.12',pj:'5 pkt',kd:'Bezterminowa',dw:'Ważny'};
+ return `<h1 class="ttl">${L('Dokumenty')}</h1>
+ <div class="wstack">${order.map((k,i)=>{const d=DCARDS.find(x=>x.k===k),last=i===order.length-1;
+  return `<button class="wcard${last?' last':''}" style="background:${d.bg};z-index:${i+1}" data-doc="${k}" aria-label="${d.t}"><span class="wt">${d.t}<small>${info[k]}</small></span>
+  <span class="wr">${k==='au'?`<span><span class="plate"><i>PL</i><b>WX 4521K</b></span><span class="wn" style="display:block;margin-top:8px">Toyota Corolla 1.8 Hybrid</span></span>`:`<span class="avatar">${SIL}</span><span><span class="wn">${k==='dw'?(REVEAL?'MARTA KOWALSKA':'MARTA'):'MARTA KOWALSKA'}</span>${k==='dw'?(REVEAL?`<span class="wd">PESEL 91071427765<br>Dowód ABC 123456, ważny do 20.05.2031</span>`:''):''}${last?`<span class="reveal" role="button" tabindex="0" data-reveal>${ic('spk').replace(ICON.spk,'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>')}${REVEAL?'Ukryj dane':'Pokaż dane'}</span>`:''}</span>`}</span></button>`}).join('')}</div>
+ <p class="srcline">${ic('check',2)}<span>Dokumenty działają także bez internetu. Dotknij karty, aby ją otworzyć.</span></p>
+ <h2 class="sec">${L('Pokaż komuś dane')}</h2><div class="list"><button class="li" data-share><span class="x"><b>${T('Przekaż tylko to, o co ktoś prosi','Pokaż tylko to, co trzeba')}</b><small>${T('Na przykład samą pełnoletność, bez imienia, daty urodzenia i adresu.','Na przykład, że masz 18 lat. Bez reszty danych.')}</small></span>${chev}</button></div>`;
+}
+const renderV6=render;render=function(){renderV6();bindCarousel();
+ const r=document.querySelector('[data-reveal]');if(r){const go=e=>{e.stopPropagation();e.preventDefault();REVEAL=!REVEAL;render();const n=document.querySelector('[data-reveal]');n&&n.focus()};r.onclick=go;r.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')go(e)}}};
+
+/* ---------- wycofanie się z każdej akcji ---------- */
+function topicChips(){const r=chips([{l:'Przeprowadzam się',go:startMove},{l:'Odpowiedz na pismo z urzędu skarbowego',go:flowUS},{l:'Co mam do załatwienia?',go:()=>{close('#chat');openTimeline()}},{l:'Napiszę własne pytanie',say:'',go:()=>{M.lastChild&&M.lastChild.classList.contains('u')&&M.lastChild.remove();$('#prompt').focus()}}]);r.classList.add('topics')}
+$('#composer').addEventListener('submit',()=>M.querySelectorAll('.chips.topics').forEach(c=>c.remove()),true);
+function afterCancel(msg){busy=false;pending=null;FLOW='';bot(msg+' W czym jeszcze mogę pomóc?').then(topicChips)}
+function stopAll(){
+ const ai=[...M.querySelectorAll('.cbtns .btn.sec2')].pop();
+ M.querySelectorAll('.chips,.ucard.addr').forEach(c=>c.remove());
+ M.querySelectorAll('.cbtns').forEach(c=>{if(c.querySelector('.btn.sec2')!==ai)c.remove()});
+ M.querySelectorAll('.plan .row2,#zGo').forEach(x=>x.outerHTML='<p class="std" style="margin-top:10px">Przerwane. Nic nie zostało wysłane.</p>');
+ if($('#review').classList.contains('on'))close('#review');
+ if(ai){ai.closest('.cbtns').remove();if(AI.on&&ai._aiId)aiSend(null,{confirm:{id:ai._aiId,ok:false}})}
+ afterCancel('Przerwałem. Nic nie zostało wysłane.');
+}
+$('#chatStop').onclick=stopAll;
+setInterval(()=>{const active=!!(busy||pending||FLOW||M.querySelector('.cbtns,.plan .row2,#zGo'));const b=$('#chatStop');if(b.hidden===active){b.hidden=!active;$('#chatGhost').hidden=active}},400);
+/* plan przeprowadzki i plan po śmierci bliskiej osoby: przycisk Anuluj obok wysyłki */
+const showPlanV6=showPlan;showPlan=async function(){await showPlanV6();const p=[...M.querySelectorAll('.plan')].pop(),go=p&&p.querySelector('#toReview');if(!go)return;
+ const row=document.createElement('div');row.className='row2';go.replaceWith(row);const no=node('<button class="btn sec2">Anuluj</button>');row.append(no,go);go.style.marginTop='0';no.onclick=stopAll};
+const dz3V6=dz3;dz3=async function(){await dz3V6();const z=$('#zGo');if(!z)return;const row=document.createElement('div');row.className='row2';z.replaceWith(row);const no=node('<button class="btn sec2">Anuluj</button>');row.append(no,z);z.style.marginTop='0';no.onclick=stopAll;
+ const orig=z.onclick;z.onclick=async()=>{row.remove();const p=[...M.querySelectorAll('.plan')].pop();p.append(z);z.style.display='none';await orig()}};
+/* w karcie z modelu AI zapamiętaj id, żeby Przerwij wycofało czynność także w serwerze */
+const aiRenderV6=aiRender;aiRender=async function(evs){await aiRenderV6(evs);const last=[...M.querySelectorAll('.cbtns')].pop();const cf=(evs||[]).filter(e=>e.t==='confirm').pop();if(last&&cf){const b=last.querySelector('.btn.sec2');if(b)b._aiId=cf.id}};
 
 applySet();render();syncInert();if(firstRun)setTimeout(startOnb,300);else setTimeout(showBubble,900);
 </script>
